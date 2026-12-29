@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portofolio Glen Henokh Abelardo, siswa Rekayasa Perangkat Lunak.">
+  <meta name="description" content="Portofolio Glen Henokh Abelardo, siswa Rekayasa Perangkat Lunak yang tertarik pada pengembangan web dan pemrograman Java.">
   <title>Glen Henokh Abelardo — Portofolio</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -13,6 +13,7 @@
     <nav aria-label="Navigasi utama">
       <a href="#tentang">Tentang</a>
       <a href="#proyek">Proyek</a>
+      <a href="#komentar">Komentar</a>
       <a href="#kontak">Kontak</a>
     </nav>
   </header>
@@ -25,14 +26,6 @@
         <p class="intro">Halo, saya Glen. Saya sedang belajar membuat website yang sederhana, menarik, dan mudah digunakan.</p>
         <a class="button" href="#proyek">Lihat karya saya <span aria-hidden="true">↘</span></a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-circle"></div>
-        <div class="art-card">
-          <span class="code-mark">&lt;/&gt;</span>
-          <span class="art-caption">belajar · mencoba · berkarya</span>
-        </div>
-        <span class="art-star">✳</span>
-      </div>
       <span class="hero-index">PORTOFOLIO / 2026</span>
     </section>
 
@@ -40,7 +33,7 @@
       <p class="section-label">01 / TENTANG SAYA</p>
       <div>
         <h2>Selalu penasaran<br>dengan hal baru.</h2>
-        <p>Saya tertarik pada pengembangan web dan teknologi. Saat ini saya mendalami HTML, CSS, JavaScript, serta dasar-dasar basis data melalui latihan dan proyek sekolah.</p>
+        <p>Saya tertarik pada pengembangan web dan teknologi. Saat ini saya mendalami HTML, CSS, Java, serta dasar-dasar basis data melalui latihan dan proyek sekolah.</p>
       </div>
     </section>
 
@@ -53,41 +46,55 @@
         <p>Beberapa latihan dan proyek yang saya kerjakan selama belajar.</p>
       </div>
       <div class="project-grid">
-        <article class="project-card project-lilac">
+        <article class="project-card">
           <span class="project-number">01</span>
           <div class="project-icon" aria-hidden="true">▤</div>
           <div>
             <p class="project-type">WEBSITE · HTML &amp; CSS</p>
-            <h3>Perpustakaan Sekolah</h3>
-            <p class="project-description">Katalog buku dan informasi peminjaman dalam satu halaman web.</p>
+            <h3>BIODATADIRI</h3>
+            <p class="project-description">Halaman profil sederhana yang menampilkan informasi dan data diri.</p>
           </div>
         </article>
-        <article class="project-card project-peach">
+        <article class="project-card">
           <span class="project-number">02</span>
           <div class="project-icon" aria-hidden="true">＋</div>
           <div>
-            <p class="project-type">APLIKASI · JAVASCRIPT</p>
-            <h3>Jadwal Belajar</h3>
-            <p class="project-description">Daftar kegiatan sederhana untuk membantu mengatur tugas harian.</p>
-          </div>
-        </article>
-        <article class="project-card project-mint">
-          <span class="project-number">03</span>
-          <div class="project-icon" aria-hidden="true">◫</div>
-          <div>
-            <p class="project-type">DESAIN · UI/UX</p>
-            <h3>Landing Page OSIS</h3>
-            <p class="project-description">Konsep tampilan website untuk berbagi informasi kegiatan sekolah.</p>
+            <p class="project-type">APLIKASI · JAVA</p>
+            <h3>Java Fundamental Programming</h3>
+            <p class="project-description">Latihan konsep dasar Java, mulai dari sintaks hingga logika pemrograman.</p>
           </div>
         </article>
       </div>
     </section>
 
+    <section class="comments section-wrap" id="komentar">
+      <p class="section-label">03 / KOMENTAR</p>
+      <div class="comments-content">
+        <h2>Tinggalkan pendapat atau<br><span>saran untuk saya.</span></h2>
+        <p class="comment-note">Komentar disimpan di browser ini saja dan tidak terlihat oleh pengunjung lain.</p>
+        <form class="comment-form" id="comment-form">
+          <label for="comment-name">Nama</label>
+          <input id="comment-name" name="name" type="text" maxlength="50" placeholder="Nama Anda" required>
+
+          <label for="comment-message">Komentar</label>
+          <textarea id="comment-message" name="message" rows="5" maxlength="1000" placeholder="Tuliskan masukan, kritik, atau pendapat Anda secara detail..." required></textarea>
+
+          <button class="button comment-submit" type="submit">Kirim komentar <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="comment-list" id="comment-list" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section class="contact section-wrap" id="kontak">
-      <p class="section-label">03 / KONTAK</p>
+      <p class="section-label">04 / KONTAK</p>
       <div class="contact-content">
         <h2>Punya ide menarik?<br><span>Mari ngobrol.</span></h2>
-        <a class="contact-link" href="mailto:emailkamu@example.com">emailkamu@example.com <span aria-hidden="true">↗</span></a>
+        <a class="contact-link" href="mailto:jjglen35@gmail.com">jjglen35@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="social-links" aria-label="Tautan sosial media">
+          <a href="https://www.instagram.com/glensaja58" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://wa.me/62895325705423" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
@@ -96,5 +103,97 @@
     <span>© 2026 Glen Henokh Abelardo</span>
     <span>Dibuat dengan HTML &amp; CSS</span>
   </footer>
+  <script>
+    const commentForm = document.querySelector("#comment-form");
+    const commentName = document.querySelector("#comment-name");
+    const commentMessage = document.querySelector("#comment-message");
+    const commentList = document.querySelector("#comment-list");
+    const commentNote = document.querySelector(".comment-note");
+    const defaultCommentNote = commentNote.textContent;
+    const storageKey = "portfolio-comments";
+
+    function getComments() {
+      try {
+        const savedComments = JSON.parse(localStorage.getItem(storageKey));
+        return Array.isArray(savedComments)
+          ? savedComments.filter((comment) =>
+              comment &&
+              typeof comment.name === "string" &&
+              typeof comment.message === "string" &&
+              typeof comment.date === "string" &&
+              typeof comment.isoDate === "string"
+            ).slice(0, 50)
+          : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveComments(comments) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(comments));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function createCommentElement(comment) {
+      const article = document.createElement("article");
+      const name = document.createElement("h3");
+      const date = document.createElement("time");
+      const message = document.createElement("p");
+
+      article.className = "comment-item";
+      name.textContent = comment.name;
+      date.textContent = comment.date;
+      date.dateTime = comment.isoDate;
+      message.textContent = comment.message;
+
+      article.append(name, date, message);
+      return article;
+    }
+
+    let comments = getComments();
+
+    function renderComments() {
+      commentList.replaceChildren();
+
+      comments.forEach((comment) => {
+        commentList.append(createCommentElement(comment));
+      });
+    }
+
+    commentForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = commentName.value.trim();
+      const message = commentMessage.value.trim();
+      if (!name || !message) return;
+
+      const now = new Date();
+      const comment = {
+        name,
+        message,
+        date: new Intl.DateTimeFormat("id-ID", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        }).format(now),
+        isoDate: now.toISOString()
+      };
+
+      comments.unshift(comment);
+      if (!saveComments(comments)) {
+        commentNote.textContent = "Komentar tampil sementara, tetapi browser tidak dapat menyimpannya.";
+      } else {
+        commentNote.textContent = defaultCommentNote;
+      }
+      renderComments();
+      commentForm.reset();
+      commentMessage.focus();
+    });
+
+    renderComments();
+  </script>
 </body>
 </html>
