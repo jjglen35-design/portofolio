@@ -6,7 +6,7 @@
   <meta name="description" content="Portofolio Glen Henokh Abelardo, siswa Rekayasa Perangkat Lunak yang tertarik pada pengembangan web dan pemrograman Java.">
   <title>Glen Henokh Abelardo — Portofolio</title>
   <script src="js/supabase-config.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -73,7 +73,7 @@
       <p class="section-label">03 / KOMENTAR</p>
       <div class="comments-content">
         <h2>Tinggalkan pendapat atau<br><span>saran untuk saya.</span></h2>
-        <p class="comment-note">Komentar disimpan di browser ini saja dan tidak terlihat oleh pengunjung lain.</p>
+        <p class="comment-note">Komentar disimpan di Supabase dan dapat dilihat oleh pengunjung lain.</p>
         <form class="comment-form" id="comment-form">
           <label for="comment-name">Nama</label>
           <input id="comment-name" name="name" type="text" maxlength="50" placeholder="Nama Anda" required>
@@ -84,6 +84,8 @@
           <button class="button comment-submit" type="submit">Kirim komentar <span aria-hidden="true">↗</span></button>
         </form>
 
+        <p id="status-msg" aria-live="polite"></p>
+        <p id="comment-count" aria-live="polite">Memuat komentar...</p>
         <div class="comment-list" id="comment-list" aria-live="polite"></div>
       </div>
     </section>
@@ -105,97 +107,5 @@
     <span>© 2026 Glen Henokh Abelardo</span>
     <span>Dibuat dengan HTML &amp; CSS</span>
   </footer>
-  <script>
-    const commentForm = document.querySelector("#comment-form");
-    const commentName = document.querySelector("#comment-name");
-    const commentMessage = document.querySelector("#comment-message");
-    const commentList = document.querySelector("#comment-list");
-    const commentNote = document.querySelector(".comment-note");
-    const defaultCommentNote = commentNote.textContent;
-    const storageKey = "portfolio-comments";
-
-    function getComments() {
-      try {
-        const savedComments = JSON.parse(localStorage.getItem(storageKey));
-        return Array.isArray(savedComments)
-          ? savedComments.filter((comment) =>
-              comment &&
-              typeof comment.name === "string" &&
-              typeof comment.message === "string" &&
-              typeof comment.date === "string" &&
-              typeof comment.isoDate === "string"
-            ).slice(0, 50)
-          : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveComments(comments) {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(comments));
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    function createCommentElement(comment) {
-      const article = document.createElement("article");
-      const name = document.createElement("h3");
-      const date = document.createElement("time");
-      const message = document.createElement("p");
-
-      article.className = "comment-item";
-      name.textContent = comment.name;
-      date.textContent = comment.date;
-      date.dateTime = comment.isoDate;
-      message.textContent = comment.message;
-
-      article.append(name, date, message);
-      return article;
-    }
-
-    let comments = getComments();
-
-    function renderComments() {
-      commentList.replaceChildren();
-
-      comments.forEach((comment) => {
-        commentList.append(createCommentElement(comment));
-      });
-    }
-
-    commentForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const name = commentName.value.trim();
-      const message = commentMessage.value.trim();
-      if (!name || !message) return;
-
-      const now = new Date();
-      const comment = {
-        name,
-        message,
-        date: new Intl.DateTimeFormat("id-ID", {
-          dateStyle: "medium",
-          timeStyle: "short"
-        }).format(now),
-        isoDate: now.toISOString()
-      };
-
-      comments.unshift(comment);
-      if (!saveComments(comments)) {
-        commentNote.textContent = "Komentar tampil sementara, tetapi browser tidak dapat menyimpannya.";
-      } else {
-        commentNote.textContent = defaultCommentNote;
-      }
-      renderComments();
-      commentForm.reset();
-      commentMessage.focus();
-    });
-
-    renderComments();
-  </script>
 </body>
 </html>
